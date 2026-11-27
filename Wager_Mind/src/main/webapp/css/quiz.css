@@ -1,0 +1,148 @@
+@charset "UTF-8";
+
+.quiz-page {
+    min-height: 100vh;
+    background: #0f0f1f;
+}
+
+.quiz-container {
+    width: 90%;
+    max-width: 750px;
+    margin: 50px auto;
+    padding: 40px;
+    background: #19192f;
+    border: 1px solid #292950;
+    border-radius: 16px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+}
+
+.quiz-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.quiz-tag {
+    color: #a855f7;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.quiz-heading h1 {
+    color: #ffffff;
+    font-size: 32px;
+    margin: 12px 0;
+}
+
+.quiz-heading p {
+    color: #aaaac0;
+}
+
+.form-group {
+    margin-bottom: 25px;
+}
+
+.form-group > label {
+    display: block;
+    color: #ffffff;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.form-group select {
+    width: 100%;
+    padding: 14px;
+    background: #101024;
+    color: #ffffff;
+    border: 1px solid #39395e;
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+}
+
+.form-group select:focus {
+    border-color: #a855f7;
+}
+
+.difficulty-options {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.difficulty-card {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    padding: 18px 12px;
+    background: #101024;
+    border: 1px solid #39395e;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.difficulty-card input {
+    accent-color: #a855f7;
+}
+
+.difficulty-card span {
+    color: #ffffff;
+    font-weight: bold;
+}
+
+.difficulty-card small {
+    color: #aaaac0;
+}
+
+.difficulty-card:has(input:checked) {
+    border-color: #a855f7;
+    background: #25203c;
+}
+
+.start-quiz-btn {
+    width: 100%;
+    padding: 15px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(90deg, #7c3aed, #2563eb);
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.start-quiz-btn:hover {
+    opacity: 0.88;
+    transform: translateY(-2px);
+}
+
+.back-link {
+    display: block;
+    text-align: center;
+    margin-top: 22px;
+    color: #aaaac0;
+    text-decoration: none;
+}
+
+.back-link:hover {
+    color: #a855f7;
+}
+
+@media (max-width: 600px) {
+    .quiz-container {
+        width: 92%;
+        padding: 25px 18px;
+        margin: 30px auto;
+    }
+
+    .quiz-heading h1 {
+        font-size: 25px;
+    }
+
+    .difficulty-options {
+        grid-template-columns: 1fr;
+    }
+}

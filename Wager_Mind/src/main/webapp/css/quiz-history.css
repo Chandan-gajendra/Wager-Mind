@@ -1,0 +1,129 @@
+@charset "UTF-8";
+
+.history-navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 7%;
+    background: rgba(15, 23, 42, 0.9);
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.history-navbar .brand {
+    color: #ffffff;
+    font-size: 24px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.dashboard-link {
+    color: #ffffff;
+    text-decoration: none;
+    padding: 10px 18px;
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 8px;
+}
+
+.history-container {
+    width: 90%;
+    max-width: 1250px;
+    margin: 45px auto;
+}
+
+.history-header {
+    margin-bottom: 30px;
+}
+
+.history-header h1 {
+    color: #ffffff;
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+.history-header p {
+    color: #b8c2d6;
+    font-size: 15px;
+}
+
+.history-table-wrapper {
+    overflow-x: auto;
+    background: rgba(15, 23, 42, 0.85);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 14px;
+}
+
+.history-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 850px;
+}
+
+.history-table th,
+.history-table td {
+    padding: 17px 15px;
+    text-align: left;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    color: #e2e8f0;
+    font-size: 14px;
+}
+
+.history-table th {
+    color: #93c5fd;
+    background: rgba(30, 41, 59, 0.8);
+    font-weight: 600;
+}
+
+.history-table tbody tr:hover {
+    background: rgba(59, 130, 246, 0.08);
+}
+
+.history-table td strong {
+    color: #4ade80;
+}
+
+.empty-history {
+    text-align: center;
+    padding: 65px 20px;
+    background: rgba(15, 23, 42, 0.85);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 14px;
+}
+
+.empty-history h2 {
+    color: #ffffff;
+    margin-bottom: 12px;
+}
+
+.empty-history p {
+    color: #b8c2d6;
+    margin-bottom: 25px;
+}
+
+.start-button {
+    display: inline-block;
+    padding: 12px 24px;
+    color: #ffffff;
+    background: #2563eb;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.start-button:hover {
+    background: #1d4ed8;
+}
+
+@media (max-width: 600px) {
+    .history-container {
+        width: 94%;
+        margin: 30px auto;
+    }
+
+    .history-header h1 {
+        font-size: 26px;
+    }
+
+    .history-navbar {
+        padding: 15px 5%;
+    }
+}

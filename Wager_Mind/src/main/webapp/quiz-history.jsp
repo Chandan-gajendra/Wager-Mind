@@ -9,44 +9,66 @@
     List<QuizHistory> history =
         (List<QuizHistory>) request.getAttribute("quizHistory");
 
+    // Direct access must go through QuizHistoryServlet.
+    if (history == null) {
+        response.sendRedirect("quiz-history");
+        return;
+    }
+
     SimpleDateFormat dateFormat =
         new SimpleDateFormat("dd MMM yyyy, hh:mm a");
 %>
 
 <!DOCTYPE html>
-<html>
+<html lang="en" data-bs-theme="light">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Quiz History | WagerMind</title>
 
-    <link rel="stylesheet"
-          href="${pageContext.request.contextPath}/css/style.css">
-
-    <link rel="stylesheet"
-          href="${pageContext.request.contextPath}/css/quiz-history.css">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/quiz-history.css">
 </head>
 <body>
 
 <nav class="history-navbar">
-    <a href="dashboard.jsp" class="brand">WagerMind</a>
-    <a href="dashboard.jsp" class="dashboard-link">
+    <a href="dashboard" class="brand d-inline-flex align-items-center gap-2">
+        <span class="wm-brand-mark">
+            <i class="bi bi-lightning-charge-fill"></i>
+        </span>
+        WAGER<span>MIND</span>
+    </a>
+    <a href="dashboard" class="dashboard-link">
+        <i class="bi bi-arrow-left"></i>
         Back to Dashboard
     </a>
 </nav>
 
 <main class="history-container">
 
-    <div class="history-header">
-        <h1>Quiz History</h1>
-        <p>Review your previous quiz performances.</p>
+    <div class="history-header d-flex flex-wrap justify-content-between align-items-center gap-3">
+        <div>
+            <h1>Quiz History</h1>
+            <p>Review your previous quiz performances.</p>
+        </div>
+        <a href="quiz.jsp" class="btn btn-brand">
+            <i class="bi bi-plus-lg me-1"></i>
+            New Quiz
+        </a>
     </div>
 
-    <% if (history == null || history.isEmpty()) { %>
+    <% if (history.isEmpty()) { %>
 
         <div class="empty-history">
+            <div class="empty-icon">📭</div>
             <h2>No Quiz History Yet</h2>
             <p>Complete your first quiz to see your results here.</p>
-            <a href="quiz.jsp" class="start-button">Start a Quiz</a>
+            <a href="quiz.jsp" class="start-button">
+                <i class="bi bi-play-fill"></i>
+                Start a Quiz
+            </a>
         </div>
 
     <% } else { %>
@@ -71,7 +93,11 @@
                     <tr>
                         <td><%= item.getTitle() %></td>
                         <td><%= item.getQuizMode() %></td>
-                        <td><%= item.getDifficulty() %></td>
+                        <td>
+                            <span class="badge badge-soft">
+                                <%= item.getDifficulty() %>
+                            </span>
+                        </td>
 
                         <td>
                             <%= String.format("%.0f / %.0f",
@@ -80,14 +106,14 @@
                         </td>
 
                         <td>
-                            <strong>
+                            <strong class="text-primary">
                                 <%= String.format("%.1f%%",
                                     item.getPercentage()) %>
                             </strong>
                         </td>
 
-                        <td><%= item.getCorrectCount() %></td>
-                        <td><%= item.getWrongCount() %></td>
+                        <td class="text-success fw-semibold"><%= item.getCorrectCount() %></td>
+                        <td class="text-danger fw-semibold"><%= item.getWrongCount() %></td>
 
                         <td>
                             <%= item.getCompletedAt() != null
@@ -103,6 +129,8 @@
     <% } %>
 
 </main>
+
+<script src="js/bootstrap.bundle.min.js"></script>
 
 </body>
 </html>

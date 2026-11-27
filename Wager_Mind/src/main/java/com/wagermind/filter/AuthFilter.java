@@ -18,9 +18,11 @@ import jakarta.servlet.http.HttpSession;
 @WebFilter(urlPatterns = {
     "/protected/*",
     "/dashboard",
+    "/profile.jsp",
     "/quiz.jsp",
     "/quiz-play.jsp",
     "/quiz-result.jsp",
+    "/quiz-history.jsp",
     "/start-quiz",
     "/submit-quiz"
 })

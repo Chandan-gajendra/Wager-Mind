@@ -1,4 +1,3 @@
-
 <%@ page language="java" contentType="text/html; charset=UTF-8"
     pageEncoding="UTF-8"%>
 <%@ page import="com.wagermind.model.User" %>
@@ -15,7 +14,7 @@
     Integer total = (Integer) session.getAttribute("totalQuestions");
 
     if (score == null || total == null || total <= 0) {
-        response.sendRedirect("dashboard.jsp");
+        response.sendRedirect("dashboard");
         return;
     }
 
@@ -38,13 +37,15 @@
 %>
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bs-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>WagerMind - Quiz Results</title>
 
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/bootstrap-icons.min.css">
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/quiz-result.css">
 </head>
@@ -53,11 +54,15 @@
 
     <!-- Navigation Bar -->
     <nav class="result-navbar">
-        <a href="dashboard.jsp" class="brand">
-            Wager<span>Mind</span>
+        <a href="dashboard" class="brand d-inline-flex align-items-center gap-2">
+            <span class="wm-brand-mark">
+                <i class="bi bi-lightning-charge-fill"></i>
+            </span>
+            WAGER<span>MIND</span>
         </a>
 
-        <a href="dashboard.jsp" class="dashboard-link">
+        <a href="dashboard" class="dashboard-link">
+            <i class="bi bi-grid-1x2-fill"></i>
             Dashboard
         </a>
     </nav>
@@ -68,7 +73,7 @@
         <div class="result-card">
 
             <div class="result-icon">
-                &#10003;
+                <i class="bi bi-check-lg"></i>
             </div>
 
             <h1>Quiz Completed!</h1>
@@ -118,17 +123,22 @@
 
             <!-- Performance Message -->
             <div class="performance-message">
-                <h3><%= performanceTitle %></h3>
+                <h3>
+                    <i class="bi bi-stars me-1"></i>
+                    <%= performanceTitle %>
+                </h3>
                 <p><%= performanceMessage %></p>
             </div>
 
             <!-- Action Buttons -->
             <div class="result-actions">
                 <a href="quiz.jsp" class="btn-primary">
+                    <i class="bi bi-arrow-repeat me-1"></i>
                     Take Another Quiz
                 </a>
 
-                <a href="dashboard.jsp" class="btn-secondary">
+                <a href="dashboard" class="btn-secondary">
+                    <i class="bi bi-grid-1x2-fill me-1"></i>
                     Back to Dashboard
                 </a>
             </div>
@@ -136,6 +146,8 @@
         </div>
 
     </main>
+
+    <script src="js/bootstrap.bundle.min.js"></script>
 
 </body>
 </html>

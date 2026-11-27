@@ -34,7 +34,7 @@ public class LoginServlet extends HttpServlet {
             HttpSession session = request.getSession(true);
             session.setAttribute("loggedInUser", user);
 
-            response.sendRedirect("dashboard.jsp");
+            response.sendRedirect("dashboard");
 
         } catch (Exception e) {
             response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);

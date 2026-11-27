@@ -14,32 +14,31 @@
         return;
     }
 
+    // Direct access to dashboard.jsp must go through DashboardServlet
+    // so statistics and recent activity are loaded.
+    DashboardStats stats =
+        (DashboardStats) request.getAttribute("dashboardStats");
+
+    if (stats == null) {
+        response.sendRedirect("dashboard");
+        return;
+    }
+
     // Get quiz history
     List<QuizHistory> quizHistory =
         (List<QuizHistory>) request.getAttribute("quizHistory");
 
-    // Get dashboard statistics
-    DashboardStats stats =
-        (DashboardStats) request.getAttribute("dashboardStats");
-
-    int completed = stats != null
-        ? stats.getQuizzesCompleted() : 0;
-
-    double average = stats != null
-        ? stats.getAverageScore() : 0;
-
-    int streak = stats != null
-        ? stats.getCurrentStreak() : 0;
-
-    double points = stats != null
-        ? stats.getTotalPoints() : 0;
+    int completed = stats.getQuizzesCompleted();
+    double average = stats.getAverageScore();
+    int streak = stats.getCurrentStreak();
+    double points = stats.getTotalPoints();
 
     SimpleDateFormat dateFormat =
         new SimpleDateFormat("dd MMM yyyy, hh:mm a");
 %>
 
 <!DOCTYPE html>
-<html>
+<html lang="en" data-bs-theme="light">
 
 <head>
 
@@ -50,8 +49,9 @@
 
     <title>WagerMind - Dashboard</title>
 
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/bootstrap-icons.min.css">
     <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/navbar.css">
     <link rel="stylesheet" href="css/dashboard.css">
 
 </head>
@@ -64,38 +64,52 @@
     <aside class="sidebar">
 
         <div class="sidebar-logo">
+            <span class="wm-brand-mark">
+                <i class="bi bi-lightning-charge-fill"></i>
+            </span>
             WAGER<span>MIND</span>
         </div>
 
         <nav class="sidebar-nav">
 
             <a href="dashboard" class="active">
-                <span>▦</span> Dashboard
+                <span><i class="bi bi-grid-1x2-fill"></i></span>
+                Dashboard
             </a>
 
             <a href="#categories">
-                <span>◈</span> Explore Quizzes
+                <span><i class="bi bi-compass"></i></span>
+                Explore Quizzes
             </a>
 
             <a href="#performance">
-                <span>▤</span> My Performance
+                <span><i class="bi bi-bar-chart-line"></i></span>
+                My Performance
             </a>
 
             <a href="#activity">
-                <span>◷</span> Recent Activity
+                <span><i class="bi bi-clock-history"></i></span>
+                Recent Activity
             </a>
 
             <a href="profile.jsp">
-                <span>♙</span> My Profile
+                <span><i class="bi bi-person-circle"></i></span>
+                My Profile
             </a>
 
         </nav>
 
         <div class="sidebar-bottom">
 
-            <a href="index.jsp">Home Page</a>
+            <a href="index.jsp">
+                <span><i class="bi bi-house"></i></span>
+                Home Page
+            </a>
 
-            <a href="logout">Logout</a>
+            <a href="logout">
+                <span><i class="bi bi-box-arrow-right"></i></span>
+                Logout
+            </a>
 
         </div>
 
@@ -136,7 +150,7 @@
             <div>
 
                 <p class="welcome-tag">
-                    WELCOME TO WAGERMIND
+                    Welcome to WagerMind
                 </p>
 
                 <h1>
@@ -149,7 +163,8 @@
                 </p>
 
                 <a href="#categories" class="dashboard-btn">
-                    Start a Quiz →
+                    Start a Quiz
+                    <i class="bi bi-arrow-right"></i>
                 </a>
 
             </div>
@@ -166,7 +181,9 @@
 
             <div class="stat-card">
 
-                <div class="stat-icon">🎯</div>
+                <div class="stat-icon">
+                    <i class="bi bi-bullseye text-primary"></i>
+                </div>
 
                 <h3><%= completed %></h3>
 
@@ -177,7 +194,9 @@
 
             <div class="stat-card">
 
-                <div class="stat-icon">🏆</div>
+                <div class="stat-icon">
+                    <i class="bi bi-trophy-fill text-warning"></i>
+                </div>
 
                 <h3><%= String.format("%.1f", average) %>%</h3>
 
@@ -188,7 +207,9 @@
 
             <div class="stat-card">
 
-                <div class="stat-icon">🔥</div>
+                <div class="stat-icon">
+                    <i class="bi bi-fire text-danger"></i>
+                </div>
 
                 <h3><%= streak %></h3>
 
@@ -199,7 +220,9 @@
 
             <div class="stat-card">
 
-                <div class="stat-icon">⭐</div>
+                <div class="stat-icon">
+                    <i class="bi bi-star-fill text-info"></i>
+                </div>
 
                 <h3><%= String.format("%.0f", points) %></h3>
 
@@ -233,7 +256,9 @@
 
                 <div class="category-card">
 
-                    <div class="category-icon">🌍</div>
+                    <div class="category-icon">
+                        <i class="bi bi-globe2 text-info"></i>
+                    </div>
 
                     <h3>General Knowledge</h3>
 
@@ -242,7 +267,7 @@
                     </p>
 
                     <a href="quiz.jsp?category=General%20Knowledge">
-                        Explore Quiz →
+                        Explore Quiz <i class="bi bi-arrow-right"></i>
                     </a>
 
                 </div>
@@ -250,7 +275,9 @@
 
                 <div class="category-card">
 
-                    <div class="category-icon">⚽</div>
+                    <div class="category-icon">
+                        <i class="bi bi-dribbble text-success"></i>
+                    </div>
 
                     <h3>Sports</h3>
 
@@ -259,7 +286,7 @@
                     </p>
 
                     <a href="quiz.jsp?category=Sports">
-                        Explore Quiz →
+                        Explore Quiz <i class="bi bi-arrow-right"></i>
                     </a>
 
                 </div>
@@ -267,7 +294,9 @@
 
                 <div class="category-card">
 
-                    <div class="category-icon">💻</div>
+                    <div class="category-icon">
+                        <i class="bi bi-cpu text-primary"></i>
+                    </div>
 
                     <h3>Technology</h3>
 
@@ -276,7 +305,7 @@
                     </p>
 
                     <a href="quiz.jsp?category=Technology">
-                        Explore Quiz →
+                        Explore Quiz <i class="bi bi-arrow-right"></i>
                     </a>
 
                 </div>
@@ -284,7 +313,9 @@
 
                 <div class="category-card">
 
-                    <div class="category-icon">🔬</div>
+                    <div class="category-icon">
+                        <i class="bi bi-flask text-warning"></i>
+                    </div>
 
                     <h3>Science</h3>
 
@@ -293,7 +324,7 @@
                     </p>
 
                     <a href="quiz.jsp?category=Science">
-                        Explore Quiz →
+                        Explore Quiz <i class="bi bi-arrow-right"></i>
                     </a>
 
                 </div>
@@ -301,7 +332,9 @@
 
                 <div class="category-card">
 
-                    <div class="category-icon">📚</div>
+                    <div class="category-icon">
+                        <i class="bi bi-bank text-danger"></i>
+                    </div>
 
                     <h3>History</h3>
 
@@ -310,7 +343,7 @@
                     </p>
 
                     <a href="quiz.jsp?category=History">
-                        Explore Quiz →
+                        Explore Quiz <i class="bi bi-arrow-right"></i>
                     </a>
 
                 </div>
@@ -318,7 +351,9 @@
 
                 <div class="category-card">
 
-                    <div class="category-icon">🧮</div>
+                    <div class="category-icon">
+                        <i class="bi bi-calculator text-info"></i>
+                    </div>
 
                     <h3>Mathematics</h3>
 
@@ -327,7 +362,7 @@
                     </p>
 
                     <a href="quiz.jsp?category=Mathematics">
-                        Explore Quiz →
+                        Explore Quiz <i class="bi bi-arrow-right"></i>
                     </a>
 
                 </div>
@@ -354,7 +389,8 @@
                 </div>
 
                 <a href="quiz-history" class="dashboard-btn">
-                    View All →
+                    View All
+                    <i class="bi bi-arrow-right"></i>
                 </a>
 
             </div>
@@ -387,25 +423,28 @@
                     <div class="activity-card">
 
                         <div class="activity-icon">
-                            📝
+                            <i class="bi bi-journal-check text-primary"></i>
                         </div>
 
-                        <div>
+                        <div class="flex-grow-1">
 
                             <h3><%= title %></h3>
 
                             <p>
 
-                                <%= item.getDifficulty() %>
+                                <span class="badge badge-soft me-1">
+                                    <%= item.getDifficulty() %>
+                                </span>
 
-                                |
+                                <span class="mx-1">&bull;</span>
 
                                 Score:
+                                <strong class="text-dark">
+                                    <%= String.format("%.0f",
+                                        item.getPercentage()) %>%
+                                </strong>
 
-                                <%= String.format("%.0f",
-                                    item.getPercentage()) %>%
-
-                                |
+                                <span class="mx-1">&bull;</span>
 
                                 <%= item.getCompletedAt() != null
                                     ? dateFormat.format(item.getCompletedAt())
@@ -428,7 +467,7 @@
                     <div class="activity-card">
 
                         <div class="activity-icon">
-                            📝
+                            <i class="bi bi-journal-plus text-primary"></i>
                         </div>
 
                         <div>
@@ -454,7 +493,7 @@
         <!-- FOOTER -->
         <footer class="dashboard-footer">
 
-            © 2026 WagerMind. All Rights Reserved.
+            &copy; 2026 WagerMind. All Rights Reserved.
 
         </footer>
 
@@ -462,6 +501,8 @@
     </main>
 
 </div>
+
+<script src="js/bootstrap.bundle.min.js"></script>
 
 </body>
 

@@ -1,4 +1,3 @@
-
 <%@ page language="java" contentType="text/html; charset=UTF-8"
     pageEncoding="UTF-8"%>
 
@@ -16,7 +15,7 @@ if (loggedInUser == null) {
 String generatedQuiz = (String) session.getAttribute("generatedQuiz");
 
 if (generatedQuiz == null || generatedQuiz.isEmpty()) {
-    response.sendRedirect("dashboard.jsp");
+    response.sendRedirect("dashboard");
     return;
 }
 
@@ -28,18 +27,20 @@ String difficulty = (String) session.getAttribute("quizDifficulty");
 Integer timer = (Integer) session.getAttribute("quizTimer");
 
 if (questions == null || timer == null || questions.isEmpty() || timer <= 0) {
-    response.sendRedirect("dashboard.jsp");
+    response.sendRedirect("dashboard");
     return;
 }
 %>
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bs-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>WagerMind | Take Quiz</title>
 
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/bootstrap-icons.min.css">
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/quiz-play.css">
 </head>
@@ -48,10 +49,17 @@ if (questions == null || timer == null || questions.isEmpty() || timer <= 0) {
 
     <!-- Navigation Bar -->
     <nav class="quiz-navbar">
-        <a href="dashboard.jsp" class="brand">
-            Wager<span>Mind</span>
+        <a href="dashboard" class="brand d-inline-flex align-items-center gap-2">
+            <span class="wm-brand-mark">
+                <i class="bi bi-lightning-charge-fill"></i>
+            </span>
+            WAGER<span>MIND</span>
         </a>
-        <a href="dashboard.jsp" class="dashboard-link">Dashboard</a>
+
+        <a href="dashboard" class="dashboard-link">
+            <i class="bi bi-grid-1x2-fill"></i>
+            Dashboard
+        </a>
     </nav>
 
     <main class="quiz-container">
@@ -61,9 +69,18 @@ if (questions == null || timer == null || questions.isEmpty() || timer <= 0) {
             <p>Test your knowledge and challenge yourself!</p>
 
             <div class="quiz-info">
-                <span><%= difficulty %></span>
-                <span><%= questions.size() %> Questions</span>
-                <span><%= timer %> Seconds / Question</span>
+                <span>
+                    <i class="bi bi-layers me-1 text-primary"></i>
+                    <%= difficulty %>
+                </span>
+                <span>
+                    <i class="bi bi-list-check me-1 text-primary"></i>
+                    <%= questions.size() %> Questions
+                </span>
+                <span>
+                    <i class="bi bi-stopwatch me-1 text-primary"></i>
+                    <%= timer %> Seconds / Question
+                </span>
             </div>
         </div>
 
@@ -79,7 +96,7 @@ if (questions == null || timer == null || questions.isEmpty() || timer <= 0) {
         </div>
 
         <div class="timer-card" id="timer-card">
-            <span>Time Remaining</span>
+            <span><i class="bi bi-hourglass-split me-1"></i>Time Remaining</span>
             <h2 id="timer">00:00</h2>
         </div>
 
@@ -95,6 +112,7 @@ if (questions == null || timer == null || questions.isEmpty() || timer <= 0) {
                 style="<%= i == 0 ? "" : "display:none;" %>">
 
                 <p class="question-label">
+                    <i class="bi bi-question-circle me-1"></i>
                     QUESTION <%= i + 1 %>
                 </p>
 
@@ -133,12 +151,14 @@ if (questions == null || timer == null || questions.isEmpty() || timer <= 0) {
 
                 <button type="button" id="next-btn"
                     onclick="nextQuestion()">
-                    Next Question →
+                    Next Question
+                    <i class="bi bi-arrow-right ms-1"></i>
                 </button>
 
                 <button type="submit" id="submit-btn"
                     style="display:none;">
                     Submit Quiz
+                    <i class="bi bi-check2-circle ms-1"></i>
                 </button>
 
             </div>
@@ -267,6 +287,8 @@ if (questions == null || timer == null || questions.isEmpty() || timer <= 0) {
 
         showQuestion(0);
     </script>
+
+    <script src="js/bootstrap.bundle.min.js"></script>
 
 </body>
 </html>
